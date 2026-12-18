@@ -60,7 +60,7 @@
       <div>
         <p class="tg-col-label">By the numbers</p>
         <div class="tg-figures">
-          <div class="tg-figure"><span class="tg-figure-num">43+</span><span class="tg-figure-label">sessions held</span></div>
+          <div class="tg-figure"><span class="tg-figure-num">45+</span><span class="tg-figure-label">sessions held</span></div>
           <div class="tg-figure"><span class="tg-figure-num">12+</span><span class="tg-figure-label">institutions</span></div>
           <div class="tg-figure"><span class="tg-figure-num">21+</span><span class="tg-figure-label">active members</span></div>
         </div>
@@ -318,27 +318,39 @@
   <div class="tg-sessions-list">
 
     <!-- ── UPCOMING ── -->
-    <div class="tg-session-row upcoming" data-year="2026" data-upcoming="true">
+    <p class="tg-sessions-empty tg-hidden" id="tg-upcoming-empty">No upcoming sessions are scheduled yet.</p>
+
+    <!-- ── 2026 PAST ── -->
+    <div class="tg-session-row" data-year="2026">
       <div class="tg-session-date">Dec 17, 2026</div>
       <div>
-        <div class="tg-session-title">TBA</div>
+        <div class="tg-session-title">Toward Real-Time Cognitive Burden Measurement: A Case Study of Researchers&rsquo; Digital Traces</div>
         <div class="tg-session-presenter"><strong>Khanh Chi Le</strong></div>
         <div class="tg-session-affil">University of Minnesota</div>
       </div>
-      <div class="tg-session-actions"><span class="tg-badge-upcoming">Upcoming</span></div>
+      <div class="tg-session-actions">
+        <a class="tg-yt-thumb" href="https://youtu.be/2NPOiU1IeoA" target="_blank">
+          <img src="https://img.youtube.com/vi/2NPOiU1IeoA/mqdefault.jpg" alt="Watch recording" loading="lazy">
+          <div class="tg-yt-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,.5)"/><polygon points="10,8 17,12 10,16" fill="white"/></svg></div>
+        </a>
+      </div>
     </div>
 
-    <div class="tg-session-row upcoming" data-year="2026" data-upcoming="true">
+    <div class="tg-session-row" data-year="2026">
       <div class="tg-session-date">Dec 3, 2026</div>
       <div>
         <div class="tg-session-title">Characterizing the Quality, Grounding, and Accuracy of AI Overviews for Medical Information</div>
         <div class="tg-session-presenter"><strong>Sam Agnoli</strong></div>
         <div class="tg-session-affil">Northwestern University</div>
       </div>
-      <div class="tg-session-actions"><span class="tg-badge-upcoming">Upcoming</span></div>
+      <div class="tg-session-actions">
+        <a class="tg-yt-thumb" href="https://youtu.be/7RBDYOAYJr4" target="_blank">
+          <img src="https://img.youtube.com/vi/7RBDYOAYJr4/mqdefault.jpg" alt="Watch recording" loading="lazy">
+          <div class="tg-yt-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,.5)"/><polygon points="10,8 17,12 10,16" fill="white"/></svg></div>
+        </a>
+      </div>
     </div>
 
-    <!-- ── 2026 PAST ── -->
     <div class="tg-session-row" data-year="2026">
       <div class="tg-session-date">Nov 19, 2026</div>
       <div>
@@ -1060,6 +1072,11 @@ function tgFilter(year, btn) {
       row.classList.toggle('tg-hidden', row.dataset.year !== year);
     }
   });
+  const empty = document.getElementById('tg-upcoming-empty');
+  if (empty) {
+    const hasUpcoming = document.querySelector('.tg-session-row[data-upcoming="true"]');
+    empty.classList.toggle('tg-hidden', year !== 'upcoming' || !!hasUpcoming);
+  }
 }
 </script>
 
